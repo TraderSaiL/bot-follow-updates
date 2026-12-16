@@ -1,9 +1,9 @@
 {
- "version": "1.7",
- "sha256": "f588f414b96cc5c4f47e2b4d70648b2fe093b748514ca0e364fe24b8fcd1c711",
- "size": 244829,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.7.zip",
- "notes": "แจ้งผลแพ้/ชนะทาง Telegram ของคุณเอง: ในหน้าแอปมีช่อง \"แจ้งผลทาง Telegram\" วางโทเคนบอทจาก @BotFather แล้วกดเชื่อมต่อ",
- "time": "2026-12-16 21:09",
- "sig": "2f214570150fae9fef106350847960e8eec8e3fd87d6b95dece4b5c9adff7e22337192b3e3a0341ef8bae5fd57da771dbf713085ed0900f28fb45164d1a0e109"
+ "version": "1.8",
+ "sha256": "e8bbb31a3a56f502949d3ffb535d6385ab67cd0a4b4611c0b91579d7039b1a36",
+ "size": 244507,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.8.zip",
+ "notes": "ผลแพ้/ชนะทาง Telegram: ขอลิงก์จากเจ้าของบอท กดลิงก์แล้วกด Start ไม่ต้องสร้างบอทเอง",
+ "time": "2026-12-16 21:20",
+ "sig": "fb67373310267ac6b45283249fb7a014d5c2787a17ce264afd72dad788cc75bc015c7359fabfa34601218a380e4dbd27faa0aea411820a47bbb55d75e5674c00"
 }
