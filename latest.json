@@ -1,9 +1,9 @@
 {
- "version": "1.1",
- "sha256": "4fe9453cd198627a2d58b5eac3e4fe1cb63c49238c939797acdb387cd0e52474",
- "size": 69574,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.1.zip",
- "notes": "เวอร์ชันแรกของ TraderSaiL_Bot",
- "time": "2026-12-15 22:18",
- "sig": "c9ccca75472477ea6ebcb2699eae9b8c9d82da995f024cf4d6410348b5ebfacf3e0eeac0d6a81655d16eba317232010eb77a7a43017f603d9c6f9d07ffa27f0e"
+ "version": "1.2",
+ "sha256": "7f7b15b3f5ff9216ba8b4d16ab26b9f0f6bc920e41416f1c29ce761e35fbd4f2",
+ "size": 239647,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.2.zip",
+ "notes": "สถานะส่งถึงเจ้าของทันทีเมื่อกดเริ่ม/หยุด/ปิดโปรแกรม และแจ้งเหตุผลเมื่อต่อ IQ ไม่ได้",
+ "time": "2026-12-16 12:47",
+ "sig": "725f537143793d80f45cc84f2dce5ee0abdd375d88fc23037f0a70f11aaecf6537eb2403f328807f8aceabd76d0f28c1e9c4ba1fbb892e95f6f8cf2377ef8904"
 }
