@@ -1,9 +1,9 @@
 {
- "version": "1.4",
- "sha256": "730cd4ad1a7f64efb352e4fd90fee602c949b26229b0fa9214bbb5382a5e723f",
- "size": 240378,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.4.zip",
- "notes": "รับสัญญาณครบทุกบอท: BTC 5 นาที, BTC 15 นาที, EUR 1 นาที (30/50/70 และ 20/30/40)",
- "time": "2026-12-16 14:10",
- "sig": "069538c07040ab9242bcd4dd090e454b51fbe69df0fceaef2662523cd6de5e0257e8b9792342187bad5e3f055d247767034eb0ec07a3dd3b215a18a631a40106"
+ "version": "1.5",
+ "sha256": "9558480d950966cf8073eb1fa7984b0634a0856a2ce4724909fabca7279b9869",
+ "size": 241271,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.5.zip",
+ "notes": "แก้ปัญหา \"ล็อกอินแล้ว แต่ IQ ไม่ส่งข้อมูลบัญชีกลับมา\": ถ้า IQ ไม่ส่งข้อมูลบัญชี โปรแกรมจะขอเองด้วยวิธีสำรอง + กดเริ่มซ้ำได้ไม่ค้าง",
+ "time": "2026-12-16 20:37",
+ "sig": "fb5275114f6a382762ed54a0cbfc106565a60c0765852a2e58531f5c2822ba3211a26a61d3c808a264f5b8cb05f45e218b6f9e78b5d9717b44e5a8a4d33bc800"
 }
