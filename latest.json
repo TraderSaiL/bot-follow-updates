@@ -1,9 +1,9 @@
 {
- "version": "1.6",
- "sha256": "a99a0a7ef4461ed89be45207912f1ca36a617e82650dcea7ee77e1aafdd29cda",
- "size": 242384,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.6.zip",
- "notes": "แก้ปัญหา IQ ตัดการเชื่อมต่อหลังล็อกอิน: ถ้าเข้าระบบแบบเดิมไม่ได้ โปรแกรมจะเข้าระบบด้วยวิธีใหม่ (แบบแอป IQ รุ่นใหม่) เอง",
- "time": "2026-12-16 20:55",
- "sig": "07dc04e0b4d6e1859ca7f65f4dfff9d52a58bb356b238a1fce25be2f61d15e078c4ce04a92866382409a1e8467ee1f0299912e5d310ec703b9bfb0e2a132ba03"
+ "version": "1.7",
+ "sha256": "f588f414b96cc5c4f47e2b4d70648b2fe093b748514ca0e364fe24b8fcd1c711",
+ "size": 244829,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.7.zip",
+ "notes": "แจ้งผลแพ้/ชนะทาง Telegram ของคุณเอง: ในหน้าแอปมีช่อง \"แจ้งผลทาง Telegram\" วางโทเคนบอทจาก @BotFather แล้วกดเชื่อมต่อ",
+ "time": "2026-12-16 21:09",
+ "sig": "2f214570150fae9fef106350847960e8eec8e3fd87d6b95dece4b5c9adff7e22337192b3e3a0341ef8bae5fd57da771dbf713085ed0900f28fb45164d1a0e109"
 }
