@@ -1,9 +1,9 @@
 {
- "version": "1.3",
- "sha256": "04265aa24f85a8e0a81f7dd72d512dda8eb5d12916265a1abcff3a9ce0cf25ae",
- "size": 240208,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.3.zip",
- "notes": "บอกสาเหตุละเอียดเมื่อเชื่อมต่อ IQ ไม่ได้ (ค้างขั้นไหน)",
- "time": "2026-12-16 13:26",
- "sig": "c3d6db40196e2a164d1607badda843422c4a5eb6bae168980ee8b92b3990ee5d92f0e88d29167b65ff76b66316a4e2239e6e101f5d8b713eb3c50c4690bf0d09"
+ "version": "1.4",
+ "sha256": "730cd4ad1a7f64efb352e4fd90fee602c949b26229b0fa9214bbb5382a5e723f",
+ "size": 240378,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.4.zip",
+ "notes": "รับสัญญาณครบทุกบอท: BTC 5 นาที, BTC 15 นาที, EUR 1 นาที (30/50/70 และ 20/30/40)",
+ "time": "2026-12-16 14:10",
+ "sig": "069538c07040ab9242bcd4dd090e454b51fbe69df0fceaef2662523cd6de5e0257e8b9792342187bad5e3f055d247767034eb0ec07a3dd3b215a18a631a40106"
 }
