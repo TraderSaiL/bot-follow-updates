@@ -1,9 +1,9 @@
 {
- "version": "1.9",
- "sha256": "a327be21c005be0a0e7c2400c3f1529a051efb5a7ff789d0e562b7a9a4955070",
- "size": 244611,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.9.zip",
- "notes": "ออกออเดอร์เร็วขึ้น: สัญญาณที่มาพร้อมกันหลายตัวทำพร้อมกัน ไม่ต้องรอคิว",
- "time": "2026-12-16 21:54",
- "sig": "ab0783f469dc1c9b1576487c6d0a33125c4f8a15ca66bbb5fd107829523b3d8352791e28b6579a7304c67252e58755a7fe5f3274b50b127db3fe43f703931d08"
+ "version": "1.10",
+ "sha256": "1c2f94f2ed13881da8f00aad601e88f36096869754284df85c63adb509ae6dbc",
+ "size": 245215,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.10.zip",
+ "notes": "รองรับสัญญาณ BTC 1 นาที ไบนารี (ต้องอัปเดตก่อนถึงจะได้รับสัญญาณชุดนี้)",
+ "time": "2026-12-17 10:21",
+ "sig": "8d6e436d680f2d9a7aae18f309ebaeb7b98003fb9a546f472c78f4d22be44dec3fe932e7fe2b9a1e3b1f58b4a72c07593294f4d4fa9a0e09294db762e5a15202"
 }
