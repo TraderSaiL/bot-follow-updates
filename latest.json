@@ -1,9 +1,9 @@
 {
- "version": "1.11",
- "sha256": "db972f628cc161ea5b3be8bf17388f14e90e5c15ba663b4093c7690b234aa30b",
- "size": 245738,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.11.zip",
- "notes": "ส่งสถานะทุก 5 นาที (ไม่เกินโควตา ntfy 250 ข้อความ/วัน) ผลแต่ละไม้ส่งรวมไปกับสถานะ",
- "time": "2026-12-17 15:50",
- "sig": "bb962cd13b8b7a5c1e6e4eb7f63bbd1ff36875eb78fdcdf5db50f455316304a66fac1e3678203203a9ece410d8f165cb1f4dbb4c4edfad16fa9bbd8da722130a"
+ "version": "1.12",
+ "sha256": "7b6429060063654ab23abc7375e2671f8f66622ee2e1b2a5cda0509f672b2e43",
+ "size": 247774,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.12.zip",
+ "notes": "ตั้งเงินไม้ 1/2/3 ได้เองในการ์ด 'เงินต่อไม้' + อนุญาตให้เจ้าของบอทกำหนดเงินแทนได้ (มีเพดานที่คุณตั้งเอง)",
+ "time": "2026-12-17 21:08",
+ "sig": "f7f1791b6e59f7c717d624c91c50c48a7962e10720af586b3ad55f5286b3819320957a5c2cc0f43ca4b7a196906535ee3db595002077664e9a83893a66c0790d"
 }
