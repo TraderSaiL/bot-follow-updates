@@ -1,9 +1,9 @@
 {
- "version": "1.13",
- "sha256": "95f9b0ae6bc91843fd8b9961580780a2de4c19e96cd3c23337ea105d8f3b4226",
- "size": 247104,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.13.zip",
- "notes": "เจ้าของบอทเป็นคนกำหนดเงินต่อไม้ (ไม้ 1/2/3) ให้ แสดงในการ์ด 'เงินต่อไม้' · ไม่ต้องการ = กดหยุดตาม",
- "time": "2026-12-17 21:24",
- "sig": "e24ddf01bf61c7bab2b239e0238c39e6630fc2fa7c9815357e4c8ce27652181f45e926af5440ca1672217ffb9609376ff993be64288afc383d7fc85d83067301"
+ "version": "1.14",
+ "sha256": "8bdf51be7e0e56c48d1b4742ddda2071576682310d291349f7763e3bf293d74d",
+ "size": 246384,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.14.zip",
+ "notes": "หน้าแอปเรียบขึ้น: เหลือปุ่มเริ่ม/หยุด สรุปกำไร และปฏิทินกำไร-ขาดทุน",
+ "time": "2026-12-17 21:30",
+ "sig": "48b29b77c7caa775388d759654fe681cb41dcf962fb265baa4693073d66c1ff9fdc700ceebc8367612e3859c7d7f06792d51fc2fd5ce5353ac0fdb23194a600c"
 }
