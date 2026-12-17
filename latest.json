@@ -1,9 +1,9 @@
 {
- "version": "1.12",
- "sha256": "7b6429060063654ab23abc7375e2671f8f66622ee2e1b2a5cda0509f672b2e43",
- "size": 247774,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.12.zip",
- "notes": "ตั้งเงินไม้ 1/2/3 ได้เองในการ์ด 'เงินต่อไม้' + อนุญาตให้เจ้าของบอทกำหนดเงินแทนได้ (มีเพดานที่คุณตั้งเอง)",
- "time": "2026-12-17 21:08",
- "sig": "f7f1791b6e59f7c717d624c91c50c48a7962e10720af586b3ad55f5286b3819320957a5c2cc0f43ca4b7a196906535ee3db595002077664e9a83893a66c0790d"
+ "version": "1.13",
+ "sha256": "95f9b0ae6bc91843fd8b9961580780a2de4c19e96cd3c23337ea105d8f3b4226",
+ "size": 247104,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/releases/follow-1.13.zip",
+ "notes": "เจ้าของบอทเป็นคนกำหนดเงินต่อไม้ (ไม้ 1/2/3) ให้ แสดงในการ์ด 'เงินต่อไม้' · ไม่ต้องการ = กดหยุดตาม",
+ "time": "2026-12-17 21:24",
+ "sig": "e24ddf01bf61c7bab2b239e0238c39e6630fc2fa7c9815357e4c8ce27652181f45e926af5440ca1672217ffb9609376ff993be64288afc383d7fc85d83067301"
 }
