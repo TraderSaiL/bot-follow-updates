@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import java.text.SimpleDateFormat
@@ -27,6 +28,7 @@ class MainActivity : Activity() {
         web.settings.domStorageEnabled = true
         web.setBackgroundColor(0xFF0B1018.toInt())
         web.webViewClient = WebViewClient()
+        web.webChromeClient = WebChromeClient()   // A1.3: ไม่มีตัวนี้ = กล่องยืนยัน (ปิดโปรแกรม/พิมพ์ REAL) ไม่เด้ง
         web.addJavascriptInterface(Bridge(), "A")
         setContentView(web)
         web.loadUrl("file:///android_asset/index.html")
