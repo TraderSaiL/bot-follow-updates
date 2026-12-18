@@ -24,7 +24,6 @@ class Iq(private val email: String, private val password: String, val account: S
     private val http = OkHttpClient.Builder()
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
-        .pingInterval(20, TimeUnit.SECONDS)
         .build()
     private var ws: WebSocket? = null
     @Volatile var open = false
@@ -117,6 +116,10 @@ class Iq(private val email: String, private val password: String, val account: S
                 "s${rid.getAndIncrement()}")
         }
         send("setOptions", JSONObject().put("sendResults", true), "o${rid.getAndIncrement()}")
+        // A1.1: ตั้งบัญชีที่ใช้งาน (แบบแอป IQ) ไม่งั้นไบนารีของบัญชีใหม่ไปหักบัญชีเงินจริง $0 -> "Insufficient funds"
+        send("sendMessage", JSONObject().put("name", "set-user-settings").put("version", "1.0").put("body",
+            JSONObject().put("name", "traderoom_gl_common").put("version", 3).put("config", JSONObject().put("balanceId", balanceId))),
+            "u${rid.getAndIncrement()}")
         loadAssets()
         return null
     }

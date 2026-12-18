@@ -220,8 +220,17 @@ class Follower(ctx: Context) {
 
     // ---------- อ่านผล ----------
     private fun resultsLoop() {
+        var lastFix = 0L
         while (alive) {
             Thread.sleep(2000)
+            // A1.1: ช่อง IQ หลุดระหว่างรอผล/ระหว่างตามสัญญาณ -> ต่อใหม่ทันที (ไม่รอให้มีสัญญาณถัดไป)
+            val cur = iq
+            if (cur != null && (running || pending.isNotEmpty()) && !cur.connected() && busy.isEmpty()
+                && System.currentTimeMillis() - lastFix > 15000) {
+                lastFix = System.currentTimeMillis()
+                log("  [*] การเชื่อมต่อ IQ หลุด -> ต่อใหม่")
+                cur.connect()?.let { log("  [!] ต่อ IQ ใหม่ไม่ได้: $it") }
+            }
             val items = synchronized(pending) { pending.toList() }
             for (p in items) {
                 val due = p.sig["expire"]?.num()?.toLong() ?: 0L
