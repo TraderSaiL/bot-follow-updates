@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>TraderSaiL_Bot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f141c;color:#e6e9ef;font:14px/1.5 Tahoma,'Segoe UI',sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+h1{font-size:22px;margin:0 0 4px;border-left:4px solid #3b82f6;padding-left:12px;font-weight:600}
+.sub{color:#8b95a7;font-size:13px;margin:0 0 18px 16px}
+.card{background:#161d28;border:1px solid #232c3a;border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.m{background:#1c2533;border-radius:10px;padding:12px 14px;color:#8b95a7;font-size:13px}.m b{display:block;font-size:22px;color:#e6e9ef;font-weight:600}
+table{width:100%;border-collapse:collapse}th{color:#8b95a7;font-weight:400;font-size:12px;text-align:left;padding:6px}
+td{padding:8px 6px;border-top:1px solid #232c3a;font-size:13px}
+.pill{font-size:12px;padding:2px 9px;border-radius:8px;white-space:nowrap;background:#253042;color:#aab4c5}
+.ok{background:#12351f;color:#5fd08a}.bad{background:#3a1717;color:#f07575}.warn{background:#3a2c0e;color:#f2b84b}
+.pos{color:#5fd08a}.neg{color:#f07575}
+button{background:#1f2937;color:#e6e9ef;border:1px solid #334155;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+button:hover{background:#273445}input{background:#0f141c;color:#e6e9ef;border:1px solid #334155;border-radius:8px;padding:7px 10px;font:inherit}
+select{background:#0f141c;color:#e6e9ef;border:1px solid #334155;border-radius:8px;padding:6px 8px;font:inherit}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dh{color:#8b95a7;text-align:center;font-size:12px}.d{background:#131a24;border:1px solid #232c3a;border-radius:8px;min-height:64px;padding:6px 8px;font-size:12px;color:#8b95a7}
+.d.p{background:#11301d;border-color:#1d5a33;color:#5fd08a}.d.n{background:#341616;border-color:#6a2525;color:#f07575}.d.t{outline:2px solid #3b82f6}
+.d b{font-size:14px}.msg{color:#f2b84b;font-size:13px;margin-top:8px;min-height:18px}
+
+body{background:#0b1018;font-family:'Noto Sans Thai',sans-serif}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #1d2633;background:#0f1520}
+.top .nm{font-size:16px;font-weight:600}.top .who{color:#8b95a7;font-size:12px}
+.state{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:999px;text-align:center}
+.s-run{background:#12351f;color:#5fd08a}.s-stop{background:#253042;color:#aab4c5}.s-busy{background:#3a2c0e;color:#f2b84b}
+.wrap{padding:12px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#0f141c;border:1px solid #2a3546;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:8px;color:#aab4c5}
+.seg button.on{background:#1e3a6e;color:#fff}.seg button.on.real{background:#5a3a0a;color:#ffd48a}
+.big{padding:10px 18px;font-size:15px;border-radius:10px;font-weight:600}
+.go{background:#16a34a;border-color:#16a34a;color:#fff}.st{background:#334155}
+.q{background:transparent;color:#8b95a7;border-color:#2a3546}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.m b{font-size:20px}.hint{color:#8b95a7;font-size:12px;margin-top:6px}
+.d{min-height:52px;padding:4px 5px;font-size:11px}.d b{font-size:11px}
+.lg{font:11px/1.6 monospace;color:#aab4c5;max-height:200px;overflow:auto;white-space:pre-wrap}
+label.ck{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:13px}label.ck input{margin-top:4px}
+.f input{width:100%;margin:4px 0 10px}
+</style></head><body>
+<div class="top"><img src="logo.png" alt="" style="height:44px;border-radius:10px;background:#fff;padding:2px 6px">
+<div><div class="nm">TraderSaiL_Bot</div><div class="who" id="who">กำลังโหลด...</div></div><span class="state s-stop" id="state">–</span></div>
+<div class="wrap">
+
+<div id="setup" style="display:none">
+<div class="card f"><b>ตั้งค่าครั้งแรก</b>
+<div class="hint">1) รหัสจากเจ้าของบอท (ขึ้นต้นด้วย TSB1.) 2) อีเมล/รหัสผ่าน IQ Option ของคุณ (เก็บในมือถือนี้เท่านั้น ส่งไปที่ IQ อย่างเดียว)</div><br>
+รหัสจากเจ้าของบอท<input id="code" placeholder="TSB1....." autocomplete="off">
+อีเมล IQ<input id="em" type="email" autocomplete="off">
+รหัสผ่าน IQ<input id="pw" type="password" autocomplete="off" placeholder="">
+<div class="hint">ต้องปิดยืนยันตัวตน 2 ขั้น (2FA) ในแอป IQ ก่อน</div></div>
+<div class="card"><b>ข้อตกลง (ติ๊กให้ครบทุกข้อ)</b>
+<label class="ck"><input type="checkbox" class="cs">ไม่มีการรับประกันกำไร อาจขาดทุนเงินที่ลงทั้งหมด</label>
+<label class="ck"><input type="checkbox" class="cs">ผลในอดีตไม่ได้บอกผลในอนาคต ระบบนี้ยังเป็นการทดลอง</label>
+<label class="ck"><input type="checkbox" class="cs">ใช้ช่องทาง API ที่ IQ ไม่ได้รับรอง อาจถูก IQ ระงับบัญชีได้</label>
+<label class="ck"><input type="checkbox" class="cs">ฉันรับผิดชอบการตัดสินใจเอง ไม่ใช่คำแนะนำการลงทุน และอายุ 18 ปีขึ้นไป</label>
+<label class="ck"><input type="checkbox" class="cs">เจ้าของบอทเห็นชื่อ ออนไลน์ บัญชีเดโม่/จริง เวอร์ชัน และผลแต่ละไม้ ไม่เห็นรหัสผ่านและยอดเงิน</label>
+<label class="ck"><input type="checkbox" class="cs">เจ้าของระบบเป็นคนกำหนดจำนวนเงินต่อไม้ ฉันกดหยุดตามได้ตลอด</label>
+<button class="big go" onclick="save()">บันทึกและเริ่มใช้งาน</button><div class="msg" id="smsg"></div></div>
+</div>
+
+<div id="main" style="display:none">
+<div class="card" id="upd" style="display:none;border-color:#1e4a8a;background:#12203a"></div>
+<div class="card" id="adm" style="display:none;border-color:#6a2525;background:#2a1414"></div>
+<div class="card" id="bat" style="display:none;border-color:#6a4a10;background:#2a2010">มือถือนี้ยังเปิดโหมดประหยัดแบตให้แอปอยู่ อาจพลาดสัญญาณตอนปิดจอ <button onclick="A.battery()">ปิดประหยัดแบตให้แอปนี้</button></div>
+<div class="card"><div class="ctl">
+<div class="seg"><button id="bP" onclick="pick('PRACTICE')">เดโม่</button><button id="bR" onclick="pick('REAL')">เงินจริง</button></div>
+<button class="big go" id="bGo" onclick="go()">เริ่มตามสัญญาณ</button>
+<button class="big st" id="bSt" onclick="stp()" style="display:none">หยุดตาม</button></div>
+<div class="msg" id="msg"></div>
+<div class="hint">ออกจากแอปได้ ยังตามสัญญาณอยู่เบื้องหลัง (มีแจ้งเตือนค้างไว้) · หยุดทั้งหมดกด "ปิดโปรแกรม"</div></div>
+<div class="grid4"><div class="m">กำไรวันนี้<b id="cT">–</b></div><div class="m">กำไรเดือนนี้<b id="cP">–</b></div>
+<div class="m">อัตราชนะเดือนนี้<b id="cW">–</b></div><div class="m">ยอดพอร์ต<b id="bal">–</b></div></div>
+<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px">
+<select id="acct" onchange="draw()"><option value="">ทุกบัญชี</option><option value="PRACTICE">เดโม่</option><option value="REAL">เงินจริง</option></select>
+<div class="row"><button onclick="mv(-1)">‹</button><b id="mon"></b><button onclick="mv(1)">›</button></div></div>
+<div class="cal" id="cal"></div><div class="hint" id="cD"></div></div>
+<div class="card"><b>บันทึกการทำงาน</b><div class="lg" id="lg"></div></div>
+<div class="card"><b>แจ้งผลทาง Telegram</b><div class="hint">ขอลิงก์จากเจ้าของบอท กดลิงก์แล้วกด Start ในเทเลแกรม</div></div>
+<div class="row" style="justify-content:space-between"><button onclick="showSetup()">แก้อีเมล/รหัสผ่าน</button><button class="q" onclick="quit()">ปิดโปรแกรม</button></div>
+<p class="sub" style="margin:12px 0">ไม่มีการรับประกันกำไร · เจ้าของบอทไม่เห็นรหัสผ่านและยอดเงินของคุณ</p>
+</div>
+</div><script>
+function calHTML(rows, y, m){
+  const days={};
+  rows.forEach(r=>{const d=r.time.slice(0,10);(days[d]=days[d]||{n:0,w:0,l:0,p:0});days[d].n++;if(r.res==='ชนะ')days[d].w++;if(r.res==='แพ้')days[d].l++;days[d].p+=r.pnl;});
+  const first=new Date(y,m,1), off=(first.getDay()+6)%7, nd=new Date(y,m+1,0).getDate();
+  const t=new Date(), tk=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  let h=['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>'<div class="dh">'+x+'</div>').join('');
+  for(let i=0;i<off;i++)h+='<div></div>';
+  let tot={n:0,w:0,l:0,p:0,pos:0,neg:0};
+  for(let d=1;d<=nd;d++){
+    const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),v=days[k];
+    let c='d'+(k===tk?' t':'');let inner='<div>'+d+'</div>';
+    if(v){c+=v.p>=0?' p':' n';inner+='<b>'+(v.p>=0?'+':'')+v.p.toFixed(2)+'$</b><div>'+v.w+'·'+v.l+'</div>';
+      tot.n+=v.n;tot.w+=v.w;tot.l+=v.l;tot.p+=v.p;if(v.p>=0)tot.pos++;else tot.neg++;}
+    h+='<div class="'+c+'">'+inner+'</div>';
+  }
+  return {html:h,tot:tot};
+}
+const MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+let D=null,Y=new Date().getFullYear(),M=new Date().getMonth(),ACC=null,SETUP=false;
+function load(){try{D=JSON.parse(A.data());render();}catch(e){}}
+function showSetup(){SETUP=true;render();}
+function save(){const c=[...document.querySelectorAll('.cs')];if(c.some(x=>!x.checked)){document.getElementById('smsg').textContent='ติ๊กข้อตกลงให้ครบทุกข้อก่อน';return;}
+  const r=A.setup(document.getElementById('code').value,document.getElementById('em').value,document.getElementById('pw').value);
+  document.getElementById('smsg').textContent=r||'บันทึกแล้ว';if(!r){SETUP=false;document.getElementById('pw').value='';setTimeout(load,500);}}
+function pick(a){if(D&&D.running){msg('หยุดตามก่อน แล้วค่อยเปลี่ยนบัญชี');return;}ACC=a;paintAcc();}
+function paintAcc(){const a=ACC||(D?D.want_acc:'PRACTICE');document.getElementById('bP').className=a==='PRACTICE'?'on':'';document.getElementById('bR').className=a==='REAL'?'on real':'';}
+function msg(t){document.getElementById('msg').textContent=t||'';}
+function go(){const a=ACC||D.want_acc;let c='';
+  if(a==='REAL'){c=prompt('เงินจริง: ออเดอร์จะใช้เงินจริงในบัญชี IQ ของคุณ\nพิมพ์ REAL เพื่อยืนยัน')||'';if(c!=='REAL'){msg('ยกเลิก (ไม่ได้พิมพ์ REAL)');return;}}
+  msg(A.start(a,c));setTimeout(load,600);}
+function stp(){A.stop();setTimeout(load,300);}
+function quit(){if(!confirm('ปิดโปรแกรม? จะหยุดตามสัญญาณทั้งหมดจนกว่าจะเปิดแอปใหม่'))return;A.quit();}
+function money(v){return (v>=0?'+':'')+v.toFixed(2)+'$';}
+function render(){
+  const su=!D.configured||SETUP;document.getElementById('setup').style.display=su?'':'none';document.getElementById('main').style.display=su?'none':'';
+  if(su&&D.email&&!document.getElementById('em').value)document.getElementById('pw').placeholder='เว้นว่าง = ใช้รหัสเดิม';
+  document.getElementById('who').textContent=(D.name||'ยังไม่ได้ตั้งค่า')+' · '+D.ver+(D.email?' · IQ '+D.email:'');
+  const s=document.getElementById('state');
+  if(D.busy){s.className='state s-busy';s.textContent=D.busy;}
+  else if(D.running){s.className='state s-run';s.textContent='กำลังตามสัญญาณ\n'+(D.acc==='REAL'?'เงินจริง':'เดโม่');}
+  else{s.className='state s-stop';s.textContent='หยุดอยู่';}
+  if(su)return;
+  document.getElementById('bGo').style.display=D.running?'none':'';document.getElementById('bSt').style.display=D.running?'':'none';
+  document.getElementById('bGo').disabled=!!D.busy;
+  if(D.err)msg(D.err);
+  paintAcc();
+  document.getElementById('bat').style.display=D.battery_ok?'none':'';
+  const u=document.getElementById('upd');
+  if(D.update){if(!document.getElementById('ub')){u.style.display='';u.innerHTML='มีเวอร์ชันใหม่ A'+esc(D.update.version)+': '+esc(D.update.notes)+' <button onclick="upd()" id="ub">อัปเดต</button> <div id="um" class="hint"></div>';}}
+  else u.style.display='none';
+  const a=document.getElementById('adm');
+  if(D.admin!=='active'){a.style.display='';a.textContent=D.admin==='paused'?'เจ้าของระงับการส่งสัญญาณให้คุณชั่วคราว':'เจ้าของยกเลิกการส่งสัญญาณให้คุณแล้ว';}else a.style.display='none';
+  document.getElementById('bal').textContent=D.balance==null?'–':'$'+Number(D.balance).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const td=new Date(),tk=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
+  const T=D.results.filter(r=>r.time.startsWith(tk));const tp=T.reduce((x,r)=>x+r.pnl,0);const ct=document.getElementById('cT');
+  ct.textContent=T.length?money(tp):'–';ct.className=tp>=0?'pos':'neg';
+  document.getElementById('lg').textContent=(D.log||[]).slice().reverse().join('\n');
+  draw();}
+function draw(){if(!D)return;const acct=document.getElementById('acct').value;
+  const rows=D.results.filter(r=>(!acct||r.acc===acct)&&r.time.startsWith(Y+'-'+String(M+1).padStart(2,'0')));
+  const c=calHTML(rows,Y,M);document.getElementById('cal').innerHTML=c.html;document.getElementById('mon').textContent=MONTHS[M]+' '+Y;
+  const t=c.tot,el=document.getElementById('cP');el.textContent=t.n?money(t.p):'–';el.className=t.p>=0?'pos':'neg';
+  document.getElementById('cW').textContent=(t.w+t.l)?Math.round(100*t.w/(t.w+t.l))+'%':'–';document.getElementById('cD').textContent='วันบวก '+t.pos+' · วันลบ '+t.neg;}
+function mv(k){M+=k;if(M<0){M=11;Y--;}if(M>11){M=0;Y++;}draw();}
+function upd(){document.getElementById('ub').disabled=true;document.getElementById('um').textContent='กำลังดาวน์โหลด...';
+  setTimeout(()=>{document.getElementById('um').textContent=A.update();document.getElementById('ub').disabled=false;},50);}
+load();setInterval(load,3000);setInterval(()=>A.balance(),30000);A.balance();
+</script></body></html>
