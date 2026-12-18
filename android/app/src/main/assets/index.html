@@ -135,6 +135,7 @@ function render(){
   document.getElementById('bat').style.display=D.battery_ok?'none':'';
   const u=document.getElementById('upd');
   if(D.update){if(!document.getElementById('ub')){u.style.display='';u.innerHTML='มีเวอร์ชันใหม่ A'+esc(D.update.version)+': '+esc(D.update.notes)+' <button onclick="upd()" id="ub">อัปเดต</button> <div id="um" class="hint"></div>';}}
+  else if(D.update_msg){u.style.display='';u.textContent=D.update_msg;}
   else u.style.display='none';
   const a=document.getElementById('adm');
   if(D.admin!=='active'){a.style.display='';a.textContent=D.admin==='paused'?'เจ้าของระงับการส่งสัญญาณให้คุณชั่วคราว':'เจ้าของยกเลิกการส่งสัญญาณให้คุณแล้ว';}else a.style.display='none';
@@ -152,5 +153,5 @@ function draw(){if(!D)return;const acct=document.getElementById('acct').value;
 function mv(k){M+=k;if(M<0){M=11;Y--;}if(M>11){M=0;Y++;}draw();}
 function upd(){document.getElementById('ub').disabled=true;document.getElementById('um').textContent='กำลังดาวน์โหลด...';
   setTimeout(()=>{document.getElementById('um').textContent=A.update();document.getElementById('ub').disabled=false;},50);}
-load();setInterval(load,3000);setInterval(()=>A.balance(),30000);A.balance();
+load();setInterval(load,3000);A.checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)A.checkUpdate();});setInterval(()=>A.balance(),30000);A.balance();
 </script></body></html>
