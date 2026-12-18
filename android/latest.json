@@ -1,9 +1,9 @@
 {
- "version": "1.1",
- "code": 1001,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/android/releases/TraderSaiL_Bot-A1.1.apk",
- "sha256": "d5254011727b90b02119c81c19637e682671fca6c1d49a622c8c1daea9a8b505",
- "size": 2965159,
- "notes": "แก้อ่านผลแพ้ชนะไม่ได้ + ไบนารีขึ้นเงินไม่พอ + ต่อ IQ ใหม่เองเมื่อหลุด",
- "time": "2026-12-18 15:47 UTC"
+ "version": "1.2",
+ "code": 1002,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/android/releases/TraderSaiL_Bot-A1.2.apk",
+ "sha256": "5fa9a654bf60b86f6a866f47d12ddb8fe483b5287c71ee685fce4fe067addbd2",
+ "size": 2965219,
+ "notes": "ตรวจอัปเดตทุกครั้งที่เปิดแอป",
+ "time": "2026-12-18 16:08 UTC"
 }
