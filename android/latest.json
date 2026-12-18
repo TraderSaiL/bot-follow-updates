@@ -1,9 +1,9 @@
 {
- "version": "1.2",
- "code": 1002,
- "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/android/releases/TraderSaiL_Bot-A1.2.apk",
- "sha256": "5fa9a654bf60b86f6a866f47d12ddb8fe483b5287c71ee685fce4fe067addbd2",
- "size": 2965219,
- "notes": "ตรวจอัปเดตทุกครั้งที่เปิดแอป",
- "time": "2026-12-18 16:08 UTC"
+ "version": "1.3",
+ "code": 1003,
+ "url": "https://raw.githubusercontent.com/TraderSaiL/bot-follow-updates/main/android/releases/TraderSaiL_Bot-A1.3.apk",
+ "sha256": "a5745db276ffc658692eeb15723b8ec80be9f3bc413500d0ccc1835795c8cb33",
+ "size": 2965347,
+ "notes": "แก้ปุ่มปิดโปรแกรมและกล่องยืนยันเงินจริงไม่เด้ง",
+ "time": "2026-12-18 16:23 UTC"
 }
